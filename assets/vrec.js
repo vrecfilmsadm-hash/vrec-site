@@ -264,3 +264,35 @@
     });
   });
 })();
+// Medição de cliques de WhatsApp no Google Analytics (GA4 já instalado no site).
+// Acrescentar ao final de assets/vrec.js, sem mudar nenhum botão ou texto.
+// Os links de WhatsApp do site usam href="#" com data-wa, então o Analytics
+// não registra esses cliques sozinho. Este trecho registra o evento
+// whatsapp_click com a página de origem, e whatsapp_formulario no envio
+// dos formulários que abrem o WhatsApp. Nenhum dado pessoal é enviado.
+(function () {
+  function registrar(evento, origem) {
+    if (typeof window.gtag !== 'function') return;
+    window.gtag('event', evento, {
+      page_path: window.location.pathname,
+      page_title: document.title,
+      origem: origem
+    });
+  }
+
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest ? e.target.closest('[data-wa]') : null;
+    if (!link) return;
+    var origem = 'link';
+    if (link.closest('.wa-float')) origem = 'botao_flutuante';
+    else if (link.closest('footer')) origem = 'rodape';
+    else if (link.closest('.post-cta')) origem = 'chamada_do_post';
+    registrar('whatsapp_click', origem);
+  }, true);
+
+  document.addEventListener('submit', function (e) {
+    var form = e.target;
+    if (!form || !form.hasAttribute || !form.hasAttribute('data-wa-form')) return;
+    registrar('whatsapp_formulario', 'formulario');
+  }, true);
+})();
