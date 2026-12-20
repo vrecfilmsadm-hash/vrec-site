@@ -663,3 +663,15 @@ p{margin:0}
 .blog-card h3{margin:10px 0;font-size:26px;line-height:1.2}
 .blog-card p{opacity:.8}
 @media(min-width:820px){.blog-grid{grid-template-columns:repeat(3,1fr)}.blog-grid--2{grid-template-columns:1fr 1fr}}
+
+
+/* Categorias em Casamentos e ensaios */
+.cat-nav{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 8px}
+.cat-nav a{padding:10px 18px;border:1px solid rgba(239,231,225,.35);border-radius:999px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#EFE7E1;text-decoration:none;transition:background .4s var(--ease),border-color .4s var(--ease)}
+.cat-nav a:hover{background:rgba(239,231,225,.12);border-color:rgba(239,231,225,.6)}
+.cat-desc{color:rgba(239,231,225,.66);max-width:52ch;margin:-8px 0 32px}
+.work .shorts-head{scroll-margin-top:96px}
+.films--mixed .film[data-kind="short"] .film__frame{aspect-ratio:9/16;max-width:340px}
+@media (min-width:900px){
+  .films--mixed .film[data-kind="short"]{grid-column:auto / span 4}
+}
