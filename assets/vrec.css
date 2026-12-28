@@ -685,3 +685,10 @@ p{margin:0}
   .films:not(.films--grid) .film:nth-child(9){grid-column:8 / span 5;margin-top:160px}
   .films:not(.films--grid) .film:nth-child(10){grid-column:3 / span 8;margin-top:40px}
 }
+
+/* Filme vertical na grade de Casamentos: moldura 9:16, sem cortar o rosto */
+.films:not(.films--grid) .film[data-kind="short"] .film__frame{aspect-ratio:9/16;max-width:360px}
+@media (min-width:900px){
+  .films:not(.films--grid) .film:nth-child(8){grid-column:1 / span 4;margin-top:40px}
+  .films:not(.films--grid) .film:nth-child(9){grid-column:5 / span 8;margin-top:160px}
+}
