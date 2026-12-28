@@ -675,3 +675,13 @@ p{margin:0}
 @media (min-width:900px){
   .films--mixed .film[data-kind="short"]{grid-column:auto / span 4}
 }
+
+/* Grade de Casamentos com 10 filmes: pares até o fim, sem sobrepor nome e lugar */
+.film__info{gap:18px}
+.film__title{flex:1 1 auto}
+.film__type{flex:0 1 auto;max-width:46%;overflow-wrap:normal}
+@media (min-width:900px){
+  .films:not(.films--grid) .film:nth-child(8){grid-column:1 / span 7;margin-top:40px}
+  .films:not(.films--grid) .film:nth-child(9){grid-column:8 / span 5;margin-top:160px}
+  .films:not(.films--grid) .film:nth-child(10){grid-column:3 / span 8;margin-top:40px}
+}
